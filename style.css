@@ -310,8 +310,8 @@
             width: 30%;
             height: 550px;
             background-attachment: fixed;
-            background-position: center;
-            background-size: cover;
+            
+            background-size: 70%;
             background-repeat: no-repeat;
             
             transition: filter 0.5s ease, transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
@@ -319,13 +319,17 @@
 
 
 
+
         /* Ostre ścięcia w stylu Twojego navbara */
         .about-img.left {
             clip-path: polygon(0 0, 100% 0, 85% 100%, 0 100%);
+            background-position: left center;
+
         }
 
         .about-img.right {
             clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%);
+            background-position: right center;
         }
 
         h2 { font-size: 2.5rem; margin-bottom: 20px; margin-left: 20px; color: var(--s8-blue-1); }
