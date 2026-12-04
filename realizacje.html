@@ -4,18 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Realizacje | Instal-Serwis</title>
-     <link rel="icon" type="image/svg+xml" href="Images/logo.webp">
-    
-    <link rel="icon" type="image/png" sizes="32x32" href="Images/logo.webp">
-    <link rel="icon" type="image/png" sizes="16x16" href="Images/logo.webp">
-    
-    <link rel="apple-touch-icon" sizes="180x180" href="Images/logo.webp">
-    
-    <link rel="manifest" href="site.webmanifest">
     <link rel="icon" type="image/svg+xml" href="Images/logo.webp">
     <link rel="icon" type="image/png" sizes="32x32" href="Images/logo.webp">
     <link rel="icon" type="image/png" sizes="16x16" href="Images/logo.webp">
     <link rel="apple-touch-icon" sizes="180x180" href="Images/logo.webp">
+    <link rel="manifest" href="site.webmanifest">
     <meta name="theme-color" content="#05070d">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
@@ -34,9 +27,6 @@
         }
 
         body, html { margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; background-color: var(--bg-deep); color: var(--text-light); overflow-x: hidden; scroll-behavior: smooth; }
-
-        
-
 
         /* SUB-HERO */
         .sub-hero { position: relative; height: 45vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding-top: 50px; }
@@ -66,7 +56,6 @@
         .search-box input:focus { background: rgba(255,255,255,0.1); }
 
         .project-list { max-height: 300px; overflow-y: auto; list-style: none; margin: 0; padding: 0; }
-        /* Styl scrollbara */
         .project-list::-webkit-scrollbar { width: 6px; }
         .project-list::-webkit-scrollbar-track { background: transparent; }
         .project-list::-webkit-scrollbar-thumb { background: var(--s8-blue-2); border-radius: 10px; }
@@ -86,25 +75,24 @@
         .project-header p { font-size: 1.1rem; color: var(--text-muted); max-width: 800px; margin: 0 auto; line-height: 1.8; }
 
         /* =========================================
-           KARUZELA ANGULAR OVERLAP (Kanciasta z Ramką)
+           SIATKA ANGULAR OVERLAP (5 ZDJĘĆ W RZĘDZIE)
            ========================================= */
         .angular-carousel { 
             display: flex; 
+            flex-wrap: wrap;
             justify-content: center; 
             align-items: center; 
-            padding: 60px 0;
-            overflow-x: auto; 
-            overflow-y: hidden;
-            scrollbar-width: none; 
-            -ms-overflow-style: none;
+            row-gap: 40px;
+            padding: 40px 0 60px 0;
         }
-        .angular-carousel::-webkit-scrollbar { display: none; }
 
         .angular-frame {
-            flex-shrink: 0;
-            width: 320px;
-            height: 420px;
-            margin-left: -120px;
+            box-sizing: border-box;
+            flex: 0 0 calc(20% + 48px);
+            width: calc(20% + 48px);
+            max-width: 320px;
+            height: 400px;
+            margin-left: -60px;
             background: var(--gradient-accent);
             padding: 4px; 
             clip-path: polygon(15% 0, 100% 0, 85% 100%, 0 100%);
@@ -112,27 +100,42 @@
             cursor: pointer;
             z-index: 1;
             box-shadow: -15px 0 30px rgba(0,0,0,0.8);
+            transition: transform 0.25s ease, z-index 0s;
         }
 
-        .angular-frame:first-child { margin-left: 0; }
+        /* Pierwszy element w każdym rzędzie (1, 6, 11, 16...) bez ujemnego marginesu */
+        .angular-frame:nth-child(5n + 1) { 
+            margin-left: 0; 
+        }
+
+        .angular-frame:hover {
+            transform: translateY(-6px);
+            transform: scale(110%);
+            
+        }
 
         .angular-img {
+            display: block;
             width: 100%;
             height: 100%;
             object-fit: cover;
             clip-path: polygon(14.5% 0, 100% 0, 85.5% 100%, 0 100%);
-            /* USUNIĘTO GRAYSCALE I HOVER */
+            background-color: #0b101d;
         }
-
 
         /* =========================================
            LIGHTBOX (Pełny ekran po kliknięciu)
            ========================================= */
         .lightbox { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.95); z-index: 9999; display: flex; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: 0.3s; }
         .lightbox.active { opacity: 1; visibility: visible; }
-        .lightbox img { max-width: 90%; max-height: 90%; object-fit: contain; box-shadow: 0 0 50px rgba(43, 192, 228, 0.3); }
-        .lightbox-close { position: absolute; top: 30px; right: 40px; color: #fff; font-size: 2.5rem; cursor: pointer; transition: 0.3s; }
+        .lightbox img { max-width: 88%; max-height: 88%; object-fit: contain; box-shadow: 0 0 50px rgba(43, 192, 228, 0.3); }
+        .lightbox-close { position: absolute; top: 25px; right: 40px; color: #fff; font-size: 2.5rem; cursor: pointer; transition: 0.3s; z-index: 10001; user-select: none; }
         .lightbox-close:hover { color: var(--s8-blue-1); transform: rotate(90deg); }
+        .lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.06); border: 1px solid rgba(43, 192, 228, 0.3); color: #fff; font-size: 2rem; width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.25s; z-index: 10001; user-select: none; }
+        .lightbox-nav:hover { background: rgba(43, 192, 228, 0.2); color: var(--s8-blue-1); }
+        .lightbox-prev { left: 25px; }
+        .lightbox-next { right: 25px; }
+        .lightbox-counter { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); color: var(--text-muted); font-size: 0.9rem; letter-spacing: 1px; }
 
         /* STOPKA */
         .site-footer { background-color: #030408; position: relative; padding-top: 70px; border-top: 1px solid rgba(255,255,255,0.02); }
@@ -149,30 +152,38 @@
 
         /* MOBILE RWD */
         @media (max-width: 800px) {
-
-            /* RWD Realizacje */
             .portfolio-layout { padding: 40px 20px; gap: 40px; }
             .project-header h2 { font-size: 1.8rem; }
-            .dropdown-btn { font-size: 0.9rem; padding: 15px 20px; clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);}
+            .dropdown-btn { font-size: 0.9rem; padding: 15px 20px; clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%); }
             
-            /* USUNIĘCIE NAKŁADANIA - PIONOWY UKŁAD DLA MOBILE */
+            /* PIONOWY UKŁAD DLA MOBILE */
             .angular-carousel {
-                flex-direction: column; /* Ustawia elementy jeden pod drugim */
-                gap: 20px; /* Odstęp między zdjęciami */
+                flex-direction: column;
+                gap: 20px;
                 padding: 20px 0;
             }
 
-            .angular-frame {
-                width: 100%; /* Zajmuje całą szerokość ekranu */
-                max-width: 400px; /* Ograniczenie żeby nie było gigantyczne na tabletach */
+            .angular-frame,
+            .angular-frame:nth-child(5n + 1) {
+                flex: none;
+                width: 100%;
+                max-width: 400px;
                 height: 250px;
-                margin-left: 0; /* Usuwa ujemny margines (nakładanie) */
-                clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%); /* Łagodniejsze cięcie dla szerokiego formatu */
+                margin-left: 0;
+                clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);
+            }
+
+            .angular-frame:hover {
+                transform: none;
             }
 
             .angular-img { 
                 clip-path: polygon(4.5% 0, 100% 0, 95.5% 100%, 0 100%); 
             }
+
+            .lightbox-nav { width: 42px; height: 42px; font-size: 1.5rem; }
+            .lightbox-prev { left: 10px; }
+            .lightbox-next { right: 10px; }
             
             .footer-container { flex-direction: column; padding: 0 20px 30px 20px; gap: 30px; }
         }
@@ -180,30 +191,27 @@
 </head>
 <body>
 
- <nav class="nav-wrapper" id="navbar">
+    <nav class="nav-wrapper" id="navbar">
         <div class="nav-border"></div>
         <div class="nav-inner">
-            <a href="index.html"  data-i18n="nav-home">Strona Główna</a>
-            <a href="zespol.html"  data-i18n="nav-about">Zespół</a>
-            <a href="realizacje.html"  data-i18n="nav-portfolio">Realizacje</a>
-            <a href="kontakt.html"  data-i18n="nav-contact">Kontakt</a>
+            <a href="index.html" data-i18n="nav-home">Strona Główna</a>
+            <a href="zespol.html" data-i18n="nav-about">Zespół</a>
+            <a href="realizacje.html" data-i18n="nav-portfolio">Realizacje</a>
+            <a href="kontakt.html" data-i18n="nav-contact">Kontakt</a>
             
             <div class="lang-switcher">
-                <button  class="lang-btn active nav-element" data-lang="pl">PL</button>
-                <button  class="lang-btn nav-element" data-lang="en">EN</button>
-                <button  class="lang-btn nav-element" data-lang="de">DE</button>
+                <button class="lang-btn active nav-element" data-lang="pl">PL</button>
+                <button class="lang-btn nav-element" data-lang="en">EN</button>
+                <button class="lang-btn nav-element" data-lang="de">DE</button>
             </div>
 
             <div class="hamburger" id="hamburger">
-            <span></span>
-            <span></span>
-            <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
             </div>
-
-
         </div>
     </nav>
-
 
     <header class="sub-hero" id="hero">
         <div class="sub-hero-bg"></div>
@@ -224,8 +232,7 @@
                 <div class="search-box">
                     <input type="text" id="project-search" placeholder="Szukaj obiektu lub miasta..." data-i18n-placeholder="search-placeholder">
                 </div>
-                <ul class="project-list" id="project-list-ul">
-                    </ul>
+                <ul class="project-list" id="project-list-ul"></ul>
             </div>
         </div>
 
@@ -235,15 +242,17 @@
                 <p id="display-desc">Opis inżynieryjny projektu...</p>
             </div>
             
-            <div class="angular-carousel" id="display-carousel">
-                </div>
+            <div class="angular-carousel" id="display-carousel"></div>
         </div>
 
     </section>
 
-    <div class="lightbox" id="lightbox">
-        <span class="lightbox-close" id="lightbox-close">×</span>
-        <img src="" alt="Powiększenie" id="lightbox-img">
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+        <span class="lightbox-close" id="lightbox-close" aria-label="Zamknij">×</span>
+        <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Poprzednie zdjęcie">‹</button>
+        <img src="" alt="" id="lightbox-img">
+        <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Następne zdjęcie">›</button>
+        <div class="lightbox-counter" id="lightbox-counter"></div>
     </div>
 
     <footer class="site-footer">
@@ -275,69 +284,143 @@
         </div>
     </footer>
 
-<script>
+    <script>
+        // INSTALACJE
+        const instalacjeImages = Array.from({ length: 68 }, (_, idx) => {
+            const num = idx + 1;
+            return {
+                src: `Images/Realizacje/Instalacje/I${num}.webp`,
+                alt: {
+                    pl: `Instalacje techniczne i przemysłowe ze stali nierdzewnej – realizacja Instal-Serwis nr ${num}`,
+                    en: `Technical and industrial stainless steel installations – Instal-Serwis project #${num}`,
+                    de: `Technische und industrielle Edelstahlanlagen – Instal-Serwis Referenz Nr. ${num}`
+                }
+            };
+        });
+
+        // MIESZALNIKI
+        const mieszalnikiImages = Array.from({ length: 12 }, (_, idx) => {
+            const num = idx + 1;
+            return {
+                src: `Images/Realizacje/Mieszalniki/M${num}.webp`,
+                alt: {
+                    pl: `Mieszalniki przemysłowe i zbiorniki procesowe ze stali nierdzewnej – realizacja Instal-Serwis nr ${num}`,
+                    en: `Industrial mixers and stainless steel process vessels – Instal-Serwis project #${num}`,
+                    de: `Industriemischer und Edelstahl-Prozessbehälter – Instal-Serwis Referenz Nr. ${num}`
+                }
+            };
+        });
+
+        // ODLADZANIE
+        const odladzanieImages = Array.from({ length: 8 }, (_, idx) => {
+            const num = idx + 1;
+            return {
+                src: `Images/Realizacje/Odladzanie-instalacji/O${num}.webp`,
+                alt: {
+                    pl: `Systemy odladzania instalacji i rurociągów przemysłowych – realizacja Instal-Serwis nr ${num}`,
+                    en: `Industrial installation and pipeline de-icing systems – Instal-Serwis project #${num}`,
+                    de: `Enteisungssysteme für Industrieanlagen und Rohrleitungen – Instal-Serwis Referenz Nr. ${num}`
+                }
+            };
+        });
+
+        // REMONTY ZBIORNIKOW
+        const remontyZbiornikowImages = Array.from({ length: 2 }, (_, idx) => {
+            const num = idx + 1;
+            return {
+                src: `Images/Realizacje/Remonty-zbiornikow/R${num}.webp`,
+                alt: {
+                    pl: `Remonty i modernizacje zbiorników przemysłowych oraz kriogenicznych – realizacja Instal-Serwis nr ${num}`,
+                    en: `Overhaul and modernization of industrial and cryogenic tanks – Instal-Serwis project #${num}`,
+                    de: `Überholung und Modernisierung von Industrie- und Kryotanks – Instal-Serwis Referenz Nr. ${num}`
+                }
+            };
+        });
+
+        // STACJE ZGAZOWANIA
+        const stacjeZgazowaniaImages = Array.from({ length: 33 }, (_, idx) => {
+            const num = idx + 1;
+            return {
+                src: `Images/Realizacje/Stacje-zgazowania/S${num}.webp`,
+                alt: {
+                    pl: `Stacje zgazowania gazów technicznych i kriogenicznych – realizacja Instal-Serwis nr ${num}`,
+                    en: `Technical and cryogenic gas vaporization stations – Instal-Serwis project #${num}`,
+                    de: `Verdampfungsstationen für technische und kryogene Gase – Instal-Serwis Referenz Nr. ${num}`
+                }
+            };
+        });
+
         // --- 1. BAZA DANYCH REALIZACJI ---
         const projectsDatabase = [
             {
                 id: "p1",
                 title: {
-                    pl: "Zakład Przetwórstwa Spożywczego - Katowice",
-                    en: "Food Processing Plant - Katowice",
-                    de: "Lebensmittelverarbeitungsbetrieb - Kattowitz"
+                    pl: "Instalacje Techniczne i Przemysłowe",
+                    en: "Technical and Industrial Installations",
+                    de: "Technische und Industrielle Anlagen"
                 },
                 desc: {
-                    pl: "Budowa kompletnej magistrali technologicznej w standardzie higienicznym HACCP/GMP. Realizacja obejmowała zautomatyzowane stacje mycia CIP, układ orurowania ze stali nierdzewnej oraz podłączenie instalacji gazów osłonowych. Brak przestojów w bieżącej produkcji klienta.",
-                    en: "Construction of a complete technological main in the hygienic HACCP/GMP standard. The project included automated CIP washing stations, stainless steel piping, and the connection of shielding gas installations. Zero downtime for the client's ongoing production.",
-                    de: "Bau einer kompletten technologischen Hauptleitung im hygienischen HACCP/GMP-Standard. Das Projekt umfasste automatisierte CIP-Reinigungsstationen, Edelstahlrohrleitungen und den Anschluss von Schutzgasanlagen. Keine Ausfallzeiten für die laufende Produktion des Kunden."
+                    pl: "Kompleksowe wykonawstwo rurociągów technologicznych, magistral gazów technicznych oraz układów procesowych ze stali nierdzewnej i kwasoodpornej. Precyzyjny montaż, spawanie w osłonie gazów obojętnych, prefabrykacja węzłów oraz próby ciśnieniowe i szczelności zgodne z rygorystycznymi normami przemysłowymi.",
+                    en: "Comprehensive execution of technological pipelines, technical gas mains, and process systems made of stainless and acid-resistant steel. Precision assembly, inert-gas shielded welding, manifold prefabrication, and pressure and leak testing compliant with strict industrial standards.",
+                    de: "Umfassende Ausführung von technologischen Rohrleitungen, technischen Gasversorgungsleitungen und Prozesssystemen aus Edelstahl und säurebeständigem Stahl. Präzisionsmontage, Schutzgasschweißen, Vorfertigung von Baugruppen sowie Druck- und Dichtheitsprüfungen nach strengen Industrienormen."
                 },
-                images: [
-                    "https://picsum.photos/id/1015/800/1000",
-                    "https://picsum.photos/id/1016/800/1000",
-                    "https://picsum.photos/id/1018/800/1000",
-                    "https://picsum.photos/id/1019/800/1000",
-                    "https://picsum.photos/id/1020/800/1000"
-                ]
+                images: instalacjeImages
             },
-            {
+                {
                 id: "p2",
                 title: {
-                    pl: "Zbiorniki Kriogeniczne - Laboratorium we Wrocławiu",
-                    en: "Cryogenic Tanks - Laboratory in Wroclaw",
-                    de: "Kryotanks - Labor in Breslau"
+                    pl: "Mieszalniki Przemysłowe i Procesowe",
+                    en: "Industrial and Process Mixers",
+                    de: "Industrie- und Prozessmischer"
                 },
                 desc: {
-                    pl: "Precyzyjne posadowienie i podpięcie rurociągów próżniowych dla zbiorników na ciekły azot. Inwestycja dla sektora medycznego wymagająca pedantycznej szczelności i zaawansowanej kalibracji zaworów bezpieczeństwa.",
-                    en: "Precise foundation and connection of vacuum pipelines for liquid nitrogen tanks. An investment for the medical sector requiring pedantic tightness and advanced calibration of safety valves.",
-                    de: "Präzises Fundament und Anschluss von Vakuumleitungen für flüssige Stickstofftanks. Eine Investition für den medizinischen Sektor, die pedantische Dichtheit und fortschrittliche Kalibrierung von Sicherheitsventilen erfordert."
+                    pl: "Budowa, montaż i integracja przemysłowych mieszalników oraz zbiorników procesowych ze stali kwasoodpornej. Wykonanie obejmowało precyzyjne osiowanie napędów mieszadeł, podłączenie płaszczy grzewczo-chłodzących, armatury dozującej oraz pełną integrację z instalacją technologiczną zakładu.",
+                    en: "Construction, assembly, and integration of industrial mixers and acid-resistant steel process vessels. The scope included precise alignment of agitator drives, connection of heating/cooling jackets, dosing valves, and full integration with the plant's process piping.",
+                    de: "Bau, Montage und Integration von Industriemischern und Prozessbehältern aus säurebeständigem Stahl. Der Umfang umfasste die präzise Ausrichtung der Rührwerksantriebe, den Anschluss von Heiz-/Kühlmänteln, Dosierarmaturen sowie die vollständige Integration in die Prozessrohrleitungen."
                 },
-                images: [
-                    "https://picsum.photos/id/1043/800/1000",
-                    "https://picsum.photos/id/1044/800/1000",
-                    "https://picsum.photos/id/1045/800/1000"
-                ]
+                images: mieszalnikiImages
             },
-            {
+         {
                 id: "p3",
                 title: {
-                    pl: "Magistrala Tlenowa - Szpital Specjalistyczny Warszawa",
-                    en: "Oxygen Main - Specialist Hospital Warsaw",
-                    de: "Sauerstoffhauptleitung - Spezialkrankenhaus Warschau"
+                    pl: "Odladzanie Instalacji Przemysłowych",
+                    en: "Industrial Installation De-icing Systems",
+                    de: "Enteisung von Industrieanlagen"
                 },
                 desc: {
-                    pl: "Pełen remont i rozbudowa instalacji gazów medycznych. Wykonanie w rygorze sterylności. Zapewniliśmy nowe punkty poboru oraz przeprowadziliśmy generalny serwis stacji zgazowania.",
-                    en: "Full renovation and expansion of the medical gas installation. Executed under strict sterility conditions. We provided new drawing points and carried out a general overhaul of the gasification station.",
-                    de: "Komplette Renovierung und Erweiterung der Anlage für medizinische Gase. Unter strengsten Sterilitätsbedingungen durchgeführt. Wir haben neue Entnahmestellen eingerichtet und die Vergasungsstation generalüberholt."
+                    pl: "Projektowanie, montaż i serwis układów odladzania oraz ochrony przeciwoblodzeniowej rurociągów technologicznych, zbiorników kriogenicznych i armatury zewnętrznej. Zastosowane rozwiązania zapewniają ciągłość pracy instalacji w niskich temperaturach oraz eliminują ryzyko zatorów i uszkodzeń mechanicznych spowodowanych narastaniem lodu.",
+                    en: "Design, installation, and servicing of de-icing and anti-icing protection systems for process pipelines, cryogenic tanks, and outdoor valves. The implemented solutions ensure uninterrupted operation at low temperatures and eliminate the risk of blockages and mechanical damage caused by ice buildup.",
+                    de: "Planung, Montage und Wartung von Enteisungs- und Vereisungsschutzsystemen für Prozessrohrleitungen, Kryotanks und Außenarmaturen. Die umgesetzten Lösungen gewährleisten einen unterbrechungsfreien Betrieb bei niedrigen Temperaturen und eliminieren das Risiko von Verstopfungen und mechanischen Schäden durch Eisbildung."
                 },
-                images: [
-                    "https://picsum.photos/id/1060/800/1000",
-                    "https://picsum.photos/id/1061/800/1000",
-                    "https://picsum.photos/id/1062/800/1000",
-                    "https://picsum.photos/id/1063/800/1000",
-                    "https://picsum.photos/id/1064/800/1000",
-                    "https://picsum.photos/id/1065/800/1000",
-                    "https://picsum.photos/id/1066/800/1000",
-                    "https://picsum.photos/id/1067/800/1000"
-                ]
+                images: odladzanieImages
+            },
+            {
+                id: "p4",
+                title: {
+                    pl: "Remonty i Modernizacje Zbiorników",
+                    en: "Tank Overhauls and Modernizations",
+                    de: "Tanküberholungen und -modernisierungen"
+                },
+                desc: {
+                    pl: "Kompleksowe remonty, renowacje oraz modernizacje zbiorników przemysłowych, procesowych i kriogenicznych. Zakres prac obejmuje wymianę armatury odcinającej i zabezpieczającej, regenerację płaszczy oraz króćców przyłączeniowych, odtworzenie izolacji, a także próby ciśnieniowe i szczelności przywracające pełną sprawność eksploatacyjną.",
+                    en: "Comprehensive overhauls, renovations, and modernizations of industrial, process, and cryogenic tanks. The scope of work includes replacement of shut-off and safety valves, regeneration of jackets and connection nozzles, insulation restoration, as well as pressure and leak testing to restore full operational efficiency.",
+                    de: "Umfassende Überholungen, Renovierungen und Modernisierungen von Industrie-, Prozess- und Kryotanks. Der Leistungsumfang umfasst den Austausch von Absperr- und Sicherheitsarmaturen, die Aufarbeitung von Mänteln und Anschlussstutzen, die Wiederherstellung der Isolierung sowie Druck- und Dichtheitsprüfungen zur Wiederherstellung der vollen Betriebsbereitschaft."
+                },
+                images: remontyZbiornikowImages
+            },
+            {
+                id: "p5",
+                title: {
+                    pl: "Stacje Zgazowania Gazów Technicznych i Kriogenicznych",
+                    en: "Technical and Cryogenic Gas Vaporization Stations",
+                    de: "Verdampfungsstationen für Technische und Kryogene Gase"
+                },
+                desc: {
+                    pl: "Budowa, montaż oraz rozruch stacji zgazowania ciekłego tlenu, azotu, argonu i dwutlenku węgla dla przemysłu oraz sektora medycznego. Realizacje obejmują posadowienie zbiorników kriogenicznych, montaż parownic atmosferycznych i elektrycznych, stacji redukcyjno-pomiarowych oraz rurociągów zasilających sieci zakładowe.",
+                    en: "Construction, installation, and commissioning of liquid oxygen, nitrogen, argon, and carbon dioxide vaporization stations for industrial and medical facilities. Projects cover cryogenic tank placement, installation of ambient and electric vaporizers, pressure-reducing stations, and supply pipelines.",
+                    de: "Bau, Montage und Inbetriebnahme von Verdampfungsstationen für flüssigen Sauerstoff, Stickstoff, Argon und Kohlendioxid für Industrie und Medizin. Die Projekte umfassen die Aufstellung von Kryotanks, die Montage von Luft- und Elektroverdampfern, Druckregelstationen sowie Versorgungsleitungen."
+                },
+                images: stacjeZgazowaniaImages
             }
         ];
 
@@ -346,21 +429,21 @@
             pl: {
                 "nav-home": "Strona Główna", "nav-about": "Zespół", "nav-portfolio": "Realizacje", "nav-contact": "Kontakt",
                 "port-hero-title": "Nasze Realizacje", "port-hero-desc": "Nasza praca mówi sama za siebie. Wybierz projekt i sprawdź efekty.",
-                "select-project": "Wybierz realizację...", "search-placeholder": "Szukaj obiektu lub miasta...",
+                "select-project": "Wybierz realizację...", "search-placeholder": "Szukaj...",
                 "footer-motto": "Tradycja w montażu, precyzja w detalu. Wyznaczamy standardy instalacji przemysłowych od 2007 roku.",
                 "footer-contact-title": "Kontakt", "footer-company-title": "Dane firmowe"
             },
             en: {
                 "nav-home": "Home", "nav-about": "Team", "nav-portfolio": "Projects", "nav-contact": "Contact",
                 "port-hero-title": "Our Projects", "port-hero-desc": "Our work speaks for itself. Select a project below and review the results.",
-                "select-project": "Select a project...", "search-placeholder": "Search facility or city...",
+                "select-project": "Select a project...", "search-placeholder": "Search...",
                 "footer-motto": "Tradition in assembly, precision in detail. Setting standards for industrial installations since 2007.",
                 "footer-contact-title": "Contact", "footer-company-title": "Company details"
             },
             de: {
                 "nav-home": "Startseite", "nav-about": "Team", "nav-portfolio": "Projekte", "nav-contact": "Kontakt",
                 "port-hero-title": "Unsere Projekte", "port-hero-desc": "Unsere Arbeit spricht für sich. Wählen Sie unten ein Projekt aus und prüfen Sie die Ergebnisse.",
-                "select-project": "Wählen Sie ein Projekt...", "search-placeholder": "Suchen Sie eine Einrichtung oder Stadt...",
+                "select-project": "Wählen Sie ein Projekt...", "search-placeholder": "Suchen Sie...",
                 "footer-motto": "Tradition in der Montage, Präzision im Detail. Wir setzen Maßstäbe für Industrieanlagen seit 2007.",
                 "footer-contact-title": "Kontakt", "footer-company-title": "Firmendetails"
             }
@@ -382,9 +465,13 @@
         const lightbox = document.getElementById('lightbox');
         const lightboxImg = document.getElementById('lightbox-img');
         const lightboxClose = document.getElementById('lightbox-close');
+        const lightboxPrev = document.getElementById('lightbox-prev');
+        const lightboxNext = document.getElementById('lightbox-next');
+        const lightboxCounter = document.getElementById('lightbox-counter');
         const langButtons = document.querySelectorAll('.lang-btn');
 
-        let currentProjectIndex = 0; // Domyślnie pierwszy projekt
+        let currentProjectIndex = 0;
+        let currentImageIndex = 0;
         let currentLang = localStorage.getItem('instalSerwisLang') || 'pl';
 
         // --- 4. FUNKCJE ---
@@ -422,20 +509,30 @@
                 displayDesc.textContent = proj.desc[currentLang];
                 displayCarousel.innerHTML = '';
                 
-                proj.images.forEach(imgSrc => {
+                const fragment = document.createDocumentFragment();
+                proj.images.forEach((imgObj, imgIdx) => {
                     const frame = document.createElement('div');
                     frame.className = 'angular-frame';
+                    
                     const img = document.createElement('img');
                     img.className = 'angular-img';
-                    img.src = imgSrc;
-                    frame.addEventListener('click', () => openLightbox(imgSrc));
+                    img.src = imgObj.src;
+                    img.alt = imgObj.alt[currentLang];
+                    img.title = imgObj.alt[currentLang];
+                    img.width = 320;
+                    img.height = 400;
+                    img.loading = imgIdx < 5 ? 'eager' : 'lazy';
+                    img.decoding = 'async';
+                    
+                    frame.addEventListener('click', () => openLightbox(imgIdx));
                     frame.appendChild(img);
-                    displayCarousel.appendChild(frame);
+                    fragment.appendChild(frame);
                 });
 
+                displayCarousel.appendChild(fragment);
                 projectDisplay.style.display = 'block';
                 setTimeout(() => projectDisplay.classList.remove('fade'), 50);
-            }, 400); 
+            }, 250); 
         }
 
         function applyLanguage(lang) {
@@ -447,11 +544,9 @@
                 else b.classList.remove('active');
             });
 
-            // Tłumaczenie UI
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 if (uiTranslations[lang] && uiTranslations[lang][key]) {
-                    // Nie tłumacz labela dropdowna jeśli projekt jest już wybrany
                     if (el.id === 'dropdown-label' && currentProjectIndex !== null) return;
                     el.textContent = uiTranslations[lang][key];
                 }
@@ -464,21 +559,43 @@
                 }
             });
 
-            // Odśwież listę w nowym języku
             renderProjectList(searchInput.value);
             
-            // Aktualizuj aktualnie wyświetlany projekt
             if (currentProjectIndex !== null) {
                 const proj = projectsDatabase[currentProjectIndex];
                 document.getElementById('dropdown-label').textContent = proj.title[lang];
                 displayTitle.textContent = proj.title[lang];
                 displayDesc.textContent = proj.desc[lang];
+
+                const renderedImgs = displayCarousel.querySelectorAll('.angular-img');
+                renderedImgs.forEach((imgEl, idx) => {
+                    if (proj.images[idx]) {
+                        imgEl.alt = proj.images[idx].alt[lang];
+                        imgEl.title = proj.images[idx].alt[lang];
+                    }
+                });
             }
         }
 
-        function openLightbox(src) {
-            lightboxImg.src = src;
+        function updateLightboxContent() {
+            const images = projectsDatabase[currentProjectIndex].images;
+            const currentItem = images[currentImageIndex];
+            lightboxImg.decoding = 'sync';
+            lightboxImg.src = currentItem.src;
+            lightboxImg.alt = currentItem.alt[currentLang];
+            lightboxCounter.textContent = `${currentImageIndex + 1} / ${images.length}`;
+        }
+
+        function openLightbox(imgIdx) {
+            currentImageIndex = imgIdx;
+            updateLightboxContent();
             lightbox.classList.add('active');
+        }
+
+        function changeLightboxImage(step) {
+            const total = projectsDatabase[currentProjectIndex].images.length;
+            currentImageIndex = (currentImageIndex + step + total) % total;
+            updateLightboxContent();
         }
 
         // --- 5. EVENT LISTENERY ---
@@ -503,7 +620,7 @@
         dropdownToggle.addEventListener('click', (e) => {
             e.stopPropagation();
             dropdownContainer.classList.toggle('open');
-            if(dropdownContainer.classList.contains('open')) searchInput.focus();
+            if (dropdownContainer.classList.contains('open')) searchInput.focus();
         });
 
         document.addEventListener('click', (e) => {
@@ -517,12 +634,19 @@
         });
 
         lightboxClose.addEventListener('click', () => lightbox.classList.remove('active'));
-        lightbox.addEventListener('click', (e) => { if(e.target === lightbox) lightbox.classList.remove('active'); });
+        lightboxPrev.addEventListener('click', (e) => { e.stopPropagation(); changeLightboxImage(-1); });
+        lightboxNext.addEventListener('click', (e) => { e.stopPropagation(); changeLightboxImage(1); });
+        lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('active'); });
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') lightbox.classList.remove('active');
+            if (e.key === 'ArrowLeft') changeLightboxImage(-1);
+            if (e.key === 'ArrowRight') changeLightboxImage(1);
+        });
 
         // --- 6. START ---
         document.getElementById('current-year').textContent = new Date().getFullYear();
-        
-        // Najpierw ustaw język, potem załaduj projekt
         applyLanguage(currentLang);
         loadProject(0);
     </script>
