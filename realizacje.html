@@ -103,15 +103,14 @@
             transition: transform 0.25s ease, z-index 0s;
         }
 
-        /* Pierwszy element w każdym rzędzie (1, 6, 11, 16...) bez ujemnego marginesu */
+        /* Pierwszy widoczny element w każdym rzędzie (1, 6, 11, 16...) bez ujemnego marginesu */
         .angular-frame:nth-child(5n + 1) { 
             margin-left: 0; 
         }
 
         .angular-frame:hover {
             transform: translateY(-6px);
-            transform: scale(110%);
-            
+            z-index: 10;
         }
 
         .angular-img {
@@ -285,70 +284,19 @@
     </footer>
 
     <script>
-        // INSTALACJE
-        const instalacjeImages = Array.from({ length: 68 }, (_, idx) => {
-            const num = idx + 1;
-            return {
-                src: `Images/Realizacje/Instalacje/I${num}.webp`,
-                alt: {
-                    pl: `Instalacje techniczne i przemysłowe ze stali nierdzewnej – realizacja Instal-Serwis nr ${num}`,
-                    en: `Technical and industrial stainless steel installations – Instal-Serwis project #${num}`,
-                    de: `Technische und industrielle Edelstahlanlagen – Instal-Serwis Referenz Nr. ${num}`
-                }
-            };
-        });
+        // Maksymalna liczba zdjęć sprawdzana dla każdego folderu (LITERA1.webp - LITERA100.webp)
+        const MAX_IMAGES_PER_CATEGORY = 100;
 
-        // MIESZALNIKI
-        const mieszalnikiImages = Array.from({ length: 12 }, (_, idx) => {
-            const num = idx + 1;
-            return {
-                src: `Images/Realizacje/Mieszalniki/M${num}.webp`,
-                alt: {
-                    pl: `Mieszalniki przemysłowe i zbiorniki procesowe ze stali nierdzewnej – realizacja Instal-Serwis nr ${num}`,
-                    en: `Industrial mixers and stainless steel process vessels – Instal-Serwis project #${num}`,
-                    de: `Industriemischer und Edelstahl-Prozessbehälter – Instal-Serwis Referenz Nr. ${num}`
-                }
-            };
-        });
-
-        // ODLADZANIE
-        const odladzanieImages = Array.from({ length: 8 }, (_, idx) => {
-            const num = idx + 1;
-            return {
-                src: `Images/Realizacje/Odladzanie-instalacji/O${num}.webp`,
-                alt: {
-                    pl: `Systemy odladzania instalacji i rurociągów przemysłowych – realizacja Instal-Serwis nr ${num}`,
-                    en: `Industrial installation and pipeline de-icing systems – Instal-Serwis project #${num}`,
-                    de: `Enteisungssysteme für Industrieanlagen und Rohrleitungen – Instal-Serwis Referenz Nr. ${num}`
-                }
-            };
-        });
-
-        // REMONTY ZBIORNIKOW
-        const remontyZbiornikowImages = Array.from({ length: 2 }, (_, idx) => {
-            const num = idx + 1;
-            return {
-                src: `Images/Realizacje/Remonty-zbiornikow/R${num}.webp`,
-                alt: {
-                    pl: `Remonty i modernizacje zbiorników przemysłowych oraz kriogenicznych – realizacja Instal-Serwis nr ${num}`,
-                    en: `Overhaul and modernization of industrial and cryogenic tanks – Instal-Serwis project #${num}`,
-                    de: `Überholung und Modernisierung von Industrie- und Kryotanks – Instal-Serwis Referenz Nr. ${num}`
-                }
-            };
-        });
-
-        // STACJE ZGAZOWANIA
-        const stacjeZgazowaniaImages = Array.from({ length: 33 }, (_, idx) => {
-            const num = idx + 1;
-            return {
-                src: `Images/Realizacje/Stacje-zgazowania/S${num}.webp`,
-                alt: {
-                    pl: `Stacje zgazowania gazów technicznych i kriogenicznych – realizacja Instal-Serwis nr ${num}`,
-                    en: `Technical and cryogenic gas vaporization stations – Instal-Serwis project #${num}`,
-                    de: `Verdampfungsstationen für technische und kryogene Gase – Instal-Serwis Referenz Nr. ${num}`
-                }
-            };
-        });
+        function generateImageCandidates(folder, prefix, altBuilder) {
+            return Array.from({ length: MAX_IMAGES_PER_CATEGORY }, (_, idx) => {
+                const num = idx + 1;
+                return {
+                    num,
+                    src: `Images/Realizacje/${folder}/${prefix}${num}.webp`,
+                    alt: altBuilder(num)
+                };
+            });
+        }
 
         // --- 1. BAZA DANYCH REALIZACJI ---
         const projectsDatabase = [
@@ -364,9 +312,18 @@
                     en: "Comprehensive execution of technological pipelines, technical gas mains, and process systems made of stainless and acid-resistant steel. Precision assembly, inert-gas shielded welding, manifold prefabrication, and pressure and leak testing compliant with strict industrial standards.",
                     de: "Umfassende Ausführung von technologischen Rohrleitungen, technischen Gasversorgungsleitungen und Prozesssystemen aus Edelstahl und säurebeständigem Stahl. Präzisionsmontage, Schutzgasschweißen, Vorfertigung von Baugruppen sowie Druck- und Dichtheitsprüfungen nach strengen Industrienormen."
                 },
-                images: instalacjeImages
+                altBuilder: (num) => ({
+                    pl: `Instalacje techniczne i przemysłowe ze stali nierdzewnej – realizacja Instal-Serwis nr ${num}`,
+                    en: `Technical and industrial stainless steel installations – Instal-Serwis project #${num}`,
+                    de: `Technische und industrielle Edelstahlanlagen – Instal-Serwis Referenz Nr. ${num}`
+                }),
+                images: generateImageCandidates("Instalacje", "I", (num) => ({
+                    pl: `Instalacje techniczne i przemysłowe ze stali nierdzewnej – realizacja Instal-Serwis nr ${num}`,
+                    en: `Technical and industrial stainless steel installations – Instal-Serwis project #${num}`,
+                    de: `Technische und industrielle Edelstahlanlagen – Instal-Serwis Referenz Nr. ${num}`
+                }))
             },
-                {
+            {
                 id: "p2",
                 title: {
                     pl: "Mieszalniki Przemysłowe i Procesowe",
@@ -378,9 +335,18 @@
                     en: "Construction, assembly, and integration of industrial mixers and acid-resistant steel process vessels. The scope included precise alignment of agitator drives, connection of heating/cooling jackets, dosing valves, and full integration with the plant's process piping.",
                     de: "Bau, Montage und Integration von Industriemischern und Prozessbehältern aus säurebeständigem Stahl. Der Umfang umfasste die präzise Ausrichtung der Rührwerksantriebe, den Anschluss von Heiz-/Kühlmänteln, Dosierarmaturen sowie die vollständige Integration in die Prozessrohrleitungen."
                 },
-                images: mieszalnikiImages
+                altBuilder: (num) => ({
+                    pl: `Mieszalniki przemysłowe i zbiorniki procesowe ze stali nierdzewnej – realizacja Instal-Serwis nr ${num}`,
+                    en: `Industrial mixers and stainless steel process vessels – Instal-Serwis project #${num}`,
+                    de: `Industriemischer und Edelstahl-Prozessbehälter – Instal-Serwis Referenz Nr. ${num}`
+                }),
+                images: generateImageCandidates("Mieszalniki", "M", (num) => ({
+                    pl: `Mieszalniki przemysłowe i zbiorniki procesowe ze stali nierdzewnej – realizacja Instal-Serwis nr ${num}`,
+                    en: `Industrial mixers and stainless steel process vessels – Instal-Serwis project #${num}`,
+                    de: `Industriemischer und Edelstahl-Prozessbehälter – Instal-Serwis Referenz Nr. ${num}`
+                }))
             },
-         {
+            {
                 id: "p3",
                 title: {
                     pl: "Odladzanie Instalacji Przemysłowych",
@@ -392,7 +358,16 @@
                     en: "Design, installation, and servicing of de-icing and anti-icing protection systems for process pipelines, cryogenic tanks, and outdoor valves. The implemented solutions ensure uninterrupted operation at low temperatures and eliminate the risk of blockages and mechanical damage caused by ice buildup.",
                     de: "Planung, Montage und Wartung von Enteisungs- und Vereisungsschutzsystemen für Prozessrohrleitungen, Kryotanks und Außenarmaturen. Die umgesetzten Lösungen gewährleisten einen unterbrechungsfreien Betrieb bei niedrigen Temperaturen und eliminieren das Risiko von Verstopfungen und mechanischen Schäden durch Eisbildung."
                 },
-                images: odladzanieImages
+                altBuilder: (num) => ({
+                    pl: `Systemy odladzania instalacji i rurociągów przemysłowych – realizacja Instal-Serwis nr ${num}`,
+                    en: `Industrial installation and pipeline de-icing systems – Instal-Serwis project #${num}`,
+                    de: `Enteisungssysteme für Industrieanlagen und Rohrleitungen – Instal-Serwis Referenz Nr. ${num}`
+                }),
+                images: generateImageCandidates("Odladzanie-instalacji", "O", (num) => ({
+                    pl: `Systemy odladzania instalacji i rurociągów przemysłowych – realizacja Instal-Serwis nr ${num}`,
+                    en: `Industrial installation and pipeline de-icing systems – Instal-Serwis project #${num}`,
+                    de: `Enteisungssysteme für Industrieanlagen und Rohrleitungen – Instal-Serwis Referenz Nr. ${num}`
+                }))
             },
             {
                 id: "p4",
@@ -406,7 +381,16 @@
                     en: "Comprehensive overhauls, renovations, and modernizations of industrial, process, and cryogenic tanks. The scope of work includes replacement of shut-off and safety valves, regeneration of jackets and connection nozzles, insulation restoration, as well as pressure and leak testing to restore full operational efficiency.",
                     de: "Umfassende Überholungen, Renovierungen und Modernisierungen von Industrie-, Prozess- und Kryotanks. Der Leistungsumfang umfasst den Austausch von Absperr- und Sicherheitsarmaturen, die Aufarbeitung von Mänteln und Anschlussstutzen, die Wiederherstellung der Isolierung sowie Druck- und Dichtheitsprüfungen zur Wiederherstellung der vollen Betriebsbereitschaft."
                 },
-                images: remontyZbiornikowImages
+                altBuilder: (num) => ({
+                    pl: `Remonty i modernizacje zbiorników przemysłowych oraz kriogenicznych – realizacja Instal-Serwis nr ${num}`,
+                    en: `Overhaul and modernization of industrial and cryogenic tanks – Instal-Serwis project #${num}`,
+                    de: `Überholung und Modernisierung von Industrie- und Kryotanks – Instal-Serwis Referenz Nr. ${num}`
+                }),
+                images: generateImageCandidates("Remonty-zbiornikow", "R", (num) => ({
+                    pl: `Remonty i modernizacje zbiorników przemysłowych oraz kriogenicznych – realizacja Instal-Serwis nr ${num}`,
+                    en: `Overhaul and modernization of industrial and cryogenic tanks – Instal-Serwis project #${num}`,
+                    de: `Überholung und Modernisierung von Industrie- und Kryotanks – Instal-Serwis Referenz Nr. ${num}`
+                }))
             },
             {
                 id: "p5",
@@ -420,7 +404,63 @@
                     en: "Construction, installation, and commissioning of liquid oxygen, nitrogen, argon, and carbon dioxide vaporization stations for industrial and medical facilities. Projects cover cryogenic tank placement, installation of ambient and electric vaporizers, pressure-reducing stations, and supply pipelines.",
                     de: "Bau, Montage und Inbetriebnahme von Verdampfungsstationen für flüssigen Sauerstoff, Stickstoff, Argon und Kohlendioxid für Industrie und Medizin. Die Projekte umfassen die Aufstellung von Kryotanks, die Montage von Luft- und Elektroverdampfern, Druckregelstationen sowie Versorgungsleitungen."
                 },
-                images: stacjeZgazowaniaImages
+                altBuilder: (num) => ({
+                    pl: `Stacje zgazowania gazów technicznych i kriogenicznych – realizacja Instal-Serwis nr ${num}`,
+                    en: `Technical and cryogenic gas vaporization stations – Instal-Serwis project #${num}`,
+                    de: `Verdampfungsstationen für technische und kryogene Gase – Instal-Serwis Referenz Nr. ${num}`
+                }),
+                images: generateImageCandidates("Stacje-zgazowania", "S", (num) => ({
+                    pl: `Stacje zgazowania gazów technicznych i kriogenicznych – realizacja Instal-Serwis nr ${num}`,
+                    en: `Technical and cryogenic gas vaporization stations – Instal-Serwis project #${num}`,
+                    de: `Verdampfungsstationen für technische und kryogene Gase – Instal-Serwis Referenz Nr. ${num}`
+                }))
+            },
+            {
+                id: "p6",
+                title: {
+                    pl: "Układy Redukcyjne i Stacje Regulacji Ciśnienia",
+                    en: "Pressure Reduction Systems and Regulation Stations",
+                    de: "Druckminderungsanlagen und Druckregelstationen"
+                },
+                desc: {
+                    pl: "Prefabrykacja, montaż i uruchomienie układów redukcyjnych oraz stacji regulacji ciśnienia dla gazów technicznych i procesowych. Wykonujemy punkty redukcyjne pierwszego i drugiego stopnia ze stali kwasoodpornej, wyposażone w reduktory ciśnienia, zawory bezpieczeństwa, manometry oraz pełną armaturę odcinającą i pomiarową.",
+                    en: "Prefabrication, assembly, and commissioning of pressure reduction systems and regulation stations for technical and process gases. We build first- and second-stage reduction points from acid-resistant steel, equipped with pressure regulators, safety valves, gauges, and full shut-off and metering instrumentation.",
+                    de: "Vorfertigung, Montage und Inbetriebnahme von Druckminderungsanlagen und Druckregelstationen für technische und Prozessgase. Wir fertigen ein- und zweistufige Regelstrecken aus säurebeständigem Stahl mit Druckreglern, Sicherheitsventilen, Manometern sowie vollständiger Absperr- und Messarmatur."
+                },
+                altBuilder: (num) => ({
+                    pl: `Układy redukcyjne i stacje regulacji ciśnienia gazów technicznych – realizacja Instal-Serwis nr ${num}`,
+                    en: `Pressure reduction systems and technical gas regulation stations – Instal-Serwis project #${num}`,
+                    de: `Druckminderungsanlagen und Gasdruckregelstationen – Instal-Serwis Referenz Nr. ${num}`
+                }),
+                images: generateImageCandidates("Uklady-redukcyjne", "U", (num) => ({
+                    pl: `Układy redukcyjne i stacje regulacji ciśnienia gazów technicznych – realizacja Instal-Serwis nr ${num}`,
+                    en: `Pressure reduction systems and technical gas regulation stations – Instal-Serwis project #${num}`,
+                    de: `Druckminderungsanlagen und Gasdruckregelstationen – Instal-Serwis Referenz Nr. ${num}`
+                }))
+            }
+            ,
+            {
+                id: "p7",
+                title: {
+                    pl: "Zbiorniki Kriogeniczne (CRYO)",
+                    en: "Cryogenic Tanks (CRYO)",
+                    de: "Kryotanks (CRYO)"
+                },
+                desc: {
+                    pl: "Posadowienie, montaż oraz kompleksowe podłączenie zbiorników kriogenicznych przeznaczonych do magazynowania ciekłego tlenu, azotu, argonu i dwutlenku węgla. Wykonawstwo obejmuje budowę fundamentów technologicznych, orurowanie próżniowe i ciśnieniowe ze stali kwasoodpornej, montaż zaworów bezpieczeństwa oraz uruchomienie układów pomiarowych.",
+                    en: "Placement, assembly, and comprehensive connection of cryogenic tanks designed for storing liquid oxygen, nitrogen, argon, and carbon dioxide. Execution includes technological foundations, vacuum and pressure piping made of acid-resistant steel, safety valve installation, and commissioning of telemetry systems.",
+                    de: "Aufstellung, Montage und umfassender Anschluss von Kryotanks zur Lagerung von flüssigem Sauerstoff, Stickstoff, Argon und Kohlendioxid. Die Ausführung umfasst technologische Fundamente, Vakuum- und Druckrohrleitungen aus säurebeständigem Stahl, die Montage von Sicherheitsventilen sowie die Inbetriebnahme der Messsysteme."
+                },
+                altBuilder: (num) => ({
+                    pl: `Zbiorniki kriogeniczne CRYO i instalacje gazów skroplonych – realizacja Instal-Serwis nr ${num}`,
+                    en: `Cryogenic CRYO tanks and liquefied gas installations – Instal-Serwis project #${num}`,
+                    de: `Kryotanks CRYO und Flüssiggasanlagen – Instal-Serwis Referenz Nr. ${num}`
+                }),
+                images: generateImageCandidates("zbiorniki-CRYO", "Z", (num) => ({
+                    pl: `Zbiorniki kriogeniczne CRYO i instalacje gazów skroplonych – realizacja Instal-Serwis nr ${num}`,
+                    en: `Cryogenic CRYO tanks and liquefied gas installations – Instal-Serwis project #${num}`,
+                    de: `Kryotanks CRYO und Flüssiggasanlagen – Instal-Serwis Referenz Nr. ${num}`
+                }))
             }
         ];
 
@@ -429,21 +469,21 @@
             pl: {
                 "nav-home": "Strona Główna", "nav-about": "Zespół", "nav-portfolio": "Realizacje", "nav-contact": "Kontakt",
                 "port-hero-title": "Nasze Realizacje", "port-hero-desc": "Nasza praca mówi sama za siebie. Wybierz projekt i sprawdź efekty.",
-                "select-project": "Wybierz realizację...", "search-placeholder": "Szukaj...",
+                "select-project": "Wybierz realizację...", "search-placeholder": "Szukaj obiektu lub miasta...",
                 "footer-motto": "Tradycja w montażu, precyzja w detalu. Wyznaczamy standardy instalacji przemysłowych od 2007 roku.",
                 "footer-contact-title": "Kontakt", "footer-company-title": "Dane firmowe"
             },
             en: {
                 "nav-home": "Home", "nav-about": "Team", "nav-portfolio": "Projects", "nav-contact": "Contact",
                 "port-hero-title": "Our Projects", "port-hero-desc": "Our work speaks for itself. Select a project below and review the results.",
-                "select-project": "Select a project...", "search-placeholder": "Search...",
+                "select-project": "Select a project...", "search-placeholder": "Search facility or city...",
                 "footer-motto": "Tradition in assembly, precision in detail. Setting standards for industrial installations since 2007.",
                 "footer-contact-title": "Contact", "footer-company-title": "Company details"
             },
             de: {
                 "nav-home": "Startseite", "nav-about": "Team", "nav-portfolio": "Projekte", "nav-contact": "Kontakt",
                 "port-hero-title": "Unsere Projekte", "port-hero-desc": "Unsere Arbeit spricht für sich. Wählen Sie unten ein Projekt aus und prüfen Sie die Ergebnisse.",
-                "select-project": "Wählen Sie ein Projekt...", "search-placeholder": "Suchen Sie...",
+                "select-project": "Wählen Sie ein Projekt...", "search-placeholder": "Suchen Sie eine Einrichtung oder Stadt...",
                 "footer-motto": "Tradition in der Montage, Präzision im Detail. Wir setzen Maßstäbe für Industrieanlagen seit 2007.",
                 "footer-contact-title": "Kontakt", "footer-company-title": "Firmendetails"
             }
@@ -510,21 +550,30 @@
                 displayCarousel.innerHTML = '';
                 
                 const fragment = document.createDocumentFragment();
-                proj.images.forEach((imgObj, imgIdx) => {
+                proj.images.forEach((imgObj) => {
                     const frame = document.createElement('div');
                     frame.className = 'angular-frame';
+                    frame.style.display = 'none'; // Ukryty do momentu potwierdzenia istnienia pliku
                     
                     const img = document.createElement('img');
                     img.className = 'angular-img';
-                    img.src = imgObj.src;
                     img.alt = imgObj.alt[currentLang];
                     img.title = imgObj.alt[currentLang];
                     img.width = 320;
                     img.height = 400;
-                    img.loading = imgIdx < 5 ? 'eager' : 'lazy';
                     img.decoding = 'async';
+
+                    img.onload = () => {
+                        frame.style.display = '';
+                    };
+
+                    img.onerror = () => {
+                        frame.remove();
+                    };
+
+                    img.src = imgObj.src;
                     
-                    frame.addEventListener('click', () => openLightbox(imgIdx));
+                    frame.addEventListener('click', () => openLightbox(frame));
                     frame.appendChild(img);
                     fragment.appendChild(frame);
                 });
@@ -569,32 +618,45 @@
 
                 const renderedImgs = displayCarousel.querySelectorAll('.angular-img');
                 renderedImgs.forEach((imgEl, idx) => {
-                    if (proj.images[idx]) {
-                        imgEl.alt = proj.images[idx].alt[lang];
-                        imgEl.title = proj.images[idx].alt[lang];
-                    }
+                    const altText = proj.altBuilder(idx + 1)[lang];
+                    imgEl.alt = altText;
+                    imgEl.title = altText;
                 });
             }
         }
 
-        function updateLightboxContent() {
-            const images = projectsDatabase[currentProjectIndex].images;
-            const currentItem = images[currentImageIndex];
-            lightboxImg.decoding = 'sync';
-            lightboxImg.src = currentItem.src;
-            lightboxImg.alt = currentItem.alt[currentLang];
-            lightboxCounter.textContent = `${currentImageIndex + 1} / ${images.length}`;
+        function getActiveImages() {
+            return Array.from(displayCarousel.querySelectorAll('.angular-img')).filter(
+                img => img.parentElement && img.parentElement.style.display !== 'none'
+            );
         }
 
-        function openLightbox(imgIdx) {
-            currentImageIndex = imgIdx;
+        function updateLightboxContent() {
+            const activeImages = getActiveImages();
+            if (!activeImages.length) return;
+            if (currentImageIndex >= activeImages.length) currentImageIndex = 0;
+
+            const currentItem = activeImages[currentImageIndex];
+            lightboxImg.decoding = 'sync';
+            lightboxImg.src = currentItem.src;
+            lightboxImg.alt = currentItem.alt;
+            lightboxCounter.textContent = `${currentImageIndex + 1} / ${activeImages.length}`;
+        }
+
+        function openLightbox(clickedFrame) {
+            const activeFrames = Array.from(displayCarousel.querySelectorAll('.angular-frame')).filter(
+                frame => frame.style.display !== 'none'
+            );
+            const idx = activeFrames.indexOf(clickedFrame);
+            currentImageIndex = idx >= 0 ? idx : 0;
             updateLightboxContent();
             lightbox.classList.add('active');
         }
 
         function changeLightboxImage(step) {
-            const total = projectsDatabase[currentProjectIndex].images.length;
-            currentImageIndex = (currentImageIndex + step + total) % total;
+            const activeImages = getActiveImages();
+            if (!activeImages.length) return;
+            currentImageIndex = (currentImageIndex + step + activeImages.length) % activeImages.length;
             updateLightboxContent();
         }
 
